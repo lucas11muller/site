@@ -6,6 +6,40 @@
 const anoEl = document.getElementById("year");
 if (anoEl) anoEl.textContent = new Date().getFullYear();
 
+// Textos da interface. O site é português por padrão; as páginas de /en/
+// declaram lang="en" no <html> e recebem a versão em inglês sozinhas.
+// Se criar uma página nova em inglês, o único requisito é o lang="en".
+const IS_EN = document.documentElement.lang.toLowerCase().startsWith("en");
+const T = IS_EN
+  ? {
+      sent: "Message sent. I will get back to you personally.",
+      opening: "Opening your email app...",
+      sending: "Sending...",
+      sendBtn: "Send message",
+      failed: "Could not send. Please try again, or write to lmuller@mullercapital.net.",
+      offline: "Connection error. Please write to lmuller@mullercapital.net.",
+      subject: "Website enquiry — Muller Capital",
+      subjectPrefix: "Website enquiry",
+      fName: "Name",
+      fCompany: "Company",
+      fEmail: "Email",
+      fInterest: "Interest",
+    }
+  : {
+      sent: "Mensagem enviada com sucesso! Retornarei em breve.",
+      opening: "Abrindo seu aplicativo de e-mail...",
+      sending: "Enviando...",
+      sendBtn: "Enviar mensagem",
+      failed: "Não foi possível enviar. Tente novamente ou escreva para lmuller@mullercapital.net.",
+      offline: "Erro de conexão. Escreva para lmuller@mullercapital.net.",
+      subject: "Contato pelo site — Muller Capital",
+      subjectPrefix: "Contato pelo site",
+      fName: "Nome",
+      fCompany: "Empresa",
+      fEmail: "E-mail",
+      fInterest: "Interesse",
+    };
+
 // Menu mobile
 const toggle = document.querySelector(".nav-toggle");
 const menu = document.getElementById("nav-menu");
@@ -41,7 +75,7 @@ if (form) {
     if (form.querySelector('[name="_gotcha"]')?.value) {
       e.preventDefault();
       form.reset();
-      setStatus("Mensagem enviada com sucesso! Retornarei em breve.", "ok");
+      setStatus(T.sent, "ok");
       return;
     }
 
@@ -50,18 +84,18 @@ if (form) {
       e.preventDefault();
       const dados = new FormData(form);
       const corpo = [
-        `Nome: ${dados.get("nome") || ""}`,
-        `Empresa: ${dados.get("empresa") || ""}`,
-        `E-mail: ${dados.get("email") || ""}`,
-        `Interesse: ${dados.get("interesse") || ""}`,
+        `${T.fName}: ${dados.get("nome") || ""}`,
+        `${T.fCompany}: ${dados.get("empresa") || ""}`,
+        `${T.fEmail}: ${dados.get("email") || ""}`,
+        `${T.fInterest}: ${dados.get("interesse") || ""}`,
         "",
         `${dados.get("mensagem") || ""}`,
       ].join("\n");
-      const assunto = `Contato pelo site — ${dados.get("interesse") || "Solicitação"}`;
+      const assunto = `${T.subjectPrefix} — ${dados.get("interesse") || T.subject}`;
       const destino = action.slice("mailto:".length);
       window.location.href =
         `${destino ? "mailto:" + destino : "mailto:lmuller@mullercapital.net"}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
-      setStatus("Abrindo seu aplicativo de e-mail...", "ok");
+      setStatus(T.opening, "ok");
       return;
     }
 
@@ -73,12 +107,12 @@ if (form) {
     if (assuntoCampo) {
       const interesse = form.querySelector('[name="interesse"]')?.value;
       assuntoCampo.value = interesse
-        ? `Contato pelo site — ${interesse}`
-        : "Contato pelo site — Muller Capital";
+        ? `${T.subjectPrefix} — ${interesse}`
+        : T.subject;
     }
 
-    setStatus("Enviando...", "");
-    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Enviando..."; }
+    setStatus(T.sending, "");
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = T.sending; }
     try {
       const resp = await fetch(action, {
         method: "POST",
@@ -87,7 +121,7 @@ if (form) {
       });
       if (resp.ok) {
         form.reset();
-        setStatus("Mensagem enviada com sucesso! Retornarei em breve.", "ok");
+        setStatus(T.sent, "ok");
       } else {
         // O Formspree devolve o motivo em JSON quando algo está errado
         let motivo = "";
@@ -95,15 +129,12 @@ if (form) {
           const j = await resp.json();
           motivo = j?.errors?.map((x) => x.message).join(" ") || "";
         } catch (_) { /* resposta sem JSON */ }
-        setStatus(
-          motivo || "Não foi possível enviar. Tente novamente ou escreva para lmuller@mullercapital.net.",
-          "err"
-        );
+        setStatus(motivo || T.failed, "err");
       }
     } catch (err) {
-      setStatus("Erro de conexão. Escreva para lmuller@mullercapital.net.", "err");
+      setStatus(T.offline, "err");
     } finally {
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Enviar mensagem"; }
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = T.sendBtn; }
     }
   });
 }
@@ -114,9 +145,12 @@ function setStatus(msg, type) {
   status.className = "form-status" + (type ? " " + type : "");
 }
 
-/* ===================== Anima o gráfico de crescimento ===================== */
-const growthChart = document.querySelector(".growth-chart");
-if (growthChart) {
+/* ===================== Anima os gráficos ao entrar na tela =====================
+   Vale para o gráfico de crescimento (.growth-chart) e para a curva de
+   honorários da página de Operação no Brasil (.curve). As barras nascem com
+   altura zero e crescem até o --h definido no HTML. */
+const charts = document.querySelectorAll(".growth-chart, .curve");
+if (charts.length) {
   if ("IntersectionObserver" in window) {
     const obs = new IntersectionObserver(
       (entries) => {
@@ -129,9 +163,9 @@ if (growthChart) {
       },
       { threshold: 0.35 }
     );
-    obs.observe(growthChart);
+    charts.forEach((c) => obs.observe(c));
   } else {
-    growthChart.classList.add("in-view"); // fallback: mostra direto
+    charts.forEach((c) => c.classList.add("in-view")); // fallback: mostra direto
   }
 }
 

@@ -1,7 +1,12 @@
-# Site — Lucas Müller
+# Site — Muller Capital
 
-Site estático (HTML/CSS/JS) para divulgar e vender **palestras, treinamentos e consultoria
-em planejamento estratégico**.
+Site estático (HTML/CSS/JS) de uma **firma que opera negócios no Brasil**. São duas
+frentes, com públicos diferentes:
+
+1. **Operação no Brasil (Build · Operate · Transfer)** — empresas **estrangeiras** do setor
+   de alimentos que querem entrar no país. É a frente principal e tem versão em inglês.
+2. **Gestão de desempenho** — empresas **brasileiras** que já existem: Diagnóstico de Gestão,
+   método BRIO, consultoria, palestras e treinamentos.
 
 > **Site público.** Usa `<meta name="robots" content="index, follow">` — aparece no Google.
 > Domínio de destino: **mullercapital.net** · Hospedagem: **GitHub Pages**
@@ -10,18 +15,24 @@ em planejamento estratégico**.
 
 ```
 site/
-├── index.html                  # A HOME. É esta que vai ao ar.
+├── index.html                  # A HOME (português). É esta que vai ao ar.
+├── operacao-brasil.html        # FRENTE PRINCIPAL: Build · Operate · Transfer
+├── gestao.html                 # frente brasileira: BRIO, diagnóstico, palestras, treinamentos
 ├── ia.html                     # página de serviço: IA aplicada a negócios
-├── artigos/                    # lista de artigos + um HTML por artigo
+├── en/
+│   ├── index.html              # home em inglês
+│   └── brazil-operations.html  # versão em inglês de operacao-brasil.html
+├── artigos/                    # lista de artigos + um HTML por artigo (só em português)
 ├── materiais/                  # PDFs para download
 ├── css/styles.css              # estilo (paleta navy/grafite + dourado)
-├── js/main.js                  # menu, formulário, gráfico, lightbox
-├── assets/                     # fotos e logo
+├── js/main.js                  # menu, formulário, gráficos, lightbox, textos PT/EN
+├── assets/                     # fotos e logo (compartilhados pelos dois idiomas)
 ├── CNAME                       # domínio personalizado (GitHub Pages lê este arquivo)
 ├── robots.txt                  # libera indexação + aponta o sitemap
 ├── sitemap.xml                 # ajuda o Google a achar as páginas
 ├── .nojekyll                   # GitHub serve os arquivos como estão
 ├── serve.ps1                   # servidor local para testar
+├── _arquivo/                   # backups e material antigo — NÃO publica (está no .gitignore)
 └── lucas-muller-publico.html   # CÓPIA de arquivo único (para enviar por e-mail/WhatsApp)
 ```
 
@@ -32,23 +43,30 @@ no `index.html` para você achar rápido:
 
 | Seção | O que é |
 |-------|---------|
-| Hero | Foto, frase de abertura e os três números de topo |
-| Logos | Faixa animada de empresas |
-| Sobre | Trajetória |
-| **Gestão** | O gancho: sintomas de empresa sem sistema de gestão |
-| **Método BRIO** | Duas vertentes lado a lado — no líder / na empresa |
-| Serviços | Faixa do **Diagnóstico de Gestão** + os 4 cards |
-| Faixa IA/Artigos | Dois quadros levando para `ia.html` e `/artigos/` |
+| Hero | Foto, "Não assessoramos empresas. Operamos." e os quatro números de topo |
+| Logos | Faixa animada de empresas da cadeia de alimentos |
+| Sobre | Trajetória, **em terceira pessoa** (a firma apresentando o operador) |
+| **Operação no Brasil** | A faixa navy do Build · Operate · Transfer → `operacao-brasil.html` |
+| Faixa de 3 quadros | Gestão · IA · Artigos, cada um para sua página |
 | Resultados | Banner R$ 750 mil → R$ 40 mi + gráfico |
 | Em ação | Galeria de fotos + podcast |
 | Formação | Credenciais em duas colunas |
 | Contato | Formulário Formspree |
 
-> **Ao mexer no CSS, mude o `?v=` .** Os HTML carregam `css/styles.css?v=5`.
-> Se você editar o CSS e não subir esse número (para `?v=6` etc.), quem já visitou
+O que **saiu** da home e virou `gestao.html`: a seção de sintomas, o método BRIO,
+a faixa do Diagnóstico e os quatro cards de serviço. A home ficou mais curta de propósito —
+quem chega nela precisa escolher uma das duas frentes, não ler as duas.
+
+> **Ao mexer no CSS, mude o `?v=` .** Os HTML carregam `css/styles.css?v=6`.
+> Se você editar o CSS e não subir esse número (para `?v=7` etc.), quem já visitou
 > o site continua vendo o estilo antigo guardado no navegador — e a página quebra.
-> O número precisa ser trocado em **todos** os HTML: `index.html`, `ia.html`
-> e os arquivos de `artigos/`.
+> O número precisa ser trocado em **todos** os HTML: os da raiz, os de `en/`
+> e os de `artigos/`. Para conferir se sobrou algum antigo:
+>
+> ```powershell
+> Select-String -Path *.html, en\*.html, artigos\*.html -Pattern 'v=6' -NotMatch |
+>   Select-String -Pattern 'styles\.css'
+> ```
 
 **Importante:** `lucas-muller-publico.html` é uma cópia idêntica do site em um único arquivo
 (CSS e JS embutidos). Serve para anexar em e-mail ou abrir sem internet. **Não é o arquivo
@@ -254,6 +272,50 @@ force o recarregamento com `Ctrl+Shift+R`.
 
 > **Nunca envie a pasta `../site-arquivo/`.** Ela está fora da pasta `site/` de
 > propósito: guarda a versão antiga do site e a versão com a frase de convite.
+>
+> A pasta `_arquivo/` (dentro de `site/`) também não sobe — ela está no `.gitignore`.
+> É onde ficam os backups. O anterior à reformulação está em
+> `_arquivo/backup-2026-09-21/`: se algo der errado, é só copiar os arquivos de volta.
+> Se estiver publicando pelo navegador (Opção A), **não arraste `_arquivo/`** junto —
+> o `.gitignore` só protege quem usa Git.
+
+---
+
+## Os dois idiomas
+
+O site é **português por padrão**, com um botão `🌐 EN` no fim do menu. As páginas em
+inglês ficam em `en/` e compartilham o mesmo CSS, o mesmo JS e as mesmas fotos.
+
+| Português | Inglês |
+|-----------|--------|
+| `index.html` | `en/index.html` |
+| `operacao-brasil.html` | `en/brazil-operations.html` |
+| `gestao.html`, `ia.html`, `artigos/` | *sem versão em inglês* |
+
+**Só a frente internacional é bilíngue, de propósito.** Quem compra palestra, treinamento
+ou Diagnóstico de Gestão é empresa brasileira e lê português; traduzir essas páginas
+dobraria o trabalho de manutenção sem trazer ninguém. Nas páginas que não têm par em
+inglês, o botão `EN` leva para a home em inglês.
+
+### Três coisas que não podem ser esquecidas numa página em inglês
+
+1. **`<html lang="en">`** — é isso, e só isso, que faz o `js/main.js` trocar as mensagens
+   do formulário ("Enviando..." → "Sending..."). Não existe nenhuma outra configuração.
+2. **Caminhos com `../`** — de dentro de `en/`, o CSS é `../css/styles.css?v=6`,
+   o JS é `../js/main.js` e as fotos são `../assets/...`.
+3. **O par de `hreflang`** — as duas páginas do par apontam uma para a outra no `<head>`,
+   e o par entra no `sitemap.xml`. Sem isso o Google trata as duas como conteúdo duplicado.
+
+> Os **nomes dos campos** do formulário em inglês continuam em português
+> (`nome`, `empresa`, `email`, `interesse`, `mensagem`) de propósito: é o mesmo Formspree,
+> e assim o e-mail chega sempre no mesmo formato, venha de onde vier. Só os rótulos
+> na tela mudam.
+
+### Se um dia quiser traduzir o site inteiro
+
+Não há build: cada página em inglês é um arquivo HTML separado, e **toda alteração passa
+a ser feita duas vezes**. Isso é tranquilo com 2 páginas e vira um problema com 20.
+Se chegar a esse ponto, o caminho é um gerador de site estático — não mais arquivos soltos.
 
 ---
 
@@ -299,9 +361,12 @@ artigos/
 4. Adicione um bloco `<li class="artigo-item">` em `artigos/index.html`
 5. Adicione uma entrada em `sitemap.xml`
 
-> A home **não lista mais os artigos**. Ela leva para `/artigos/` pelo menu e pelo
-> quadro "Artigos & materiais" na faixa depois dos Serviços. Não é preciso copiar
+> A home **não lista os artigos**. Ela leva para `/artigos/` pelo menu e pelo terceiro
+> quadro da faixa que vem logo depois do bloco de Operação no Brasil. Não é preciso copiar
 > nada para o `index.html` — publicar em `artigos/index.html` já basta.
+>
+> Os artigos são só em português e **não têm versão em inglês**. O botão `EN` deles
+> leva para a home em inglês.
 
 **Estilos disponíveis dentro de `.post-body`:** `<h2>`, `<h3>`, `<p>`, `<ul>` (vira lista com ✓),
 `<ol>` (vira lista numerada 01, 02, 03), `<blockquote class="post-quote">` e `<strong>`.
@@ -374,8 +439,11 @@ mas a página de política de privacidade é sua responsabilidade.
 O formulário envia via **Formspree**: a mensagem chega direto em
 `lmuller@mullercapital.net` sem o visitante sair da página.
 
-**Como está ligado:** a única coisa que define o destino é o `action` do formulário,
-em `index.html`:
+**Onde estão os formulários:** são dois, com o mesmo endpoint — um em `index.html`
+(português) e um em `en/index.html` (inglês). Se trocar o endereço do Formspree,
+troque nos dois.
+
+**Como está ligado:** a única coisa que define o destino é o `action` do formulário:
 
 ```html
 <form class="contact-form" id="contact-form" action="https://formspree.io/f/xoeqajvz" method="POST">
@@ -403,13 +471,39 @@ O Formspree também reconhece esse nome de campo nativamente. **Não remova esse
 
 ### Textos, preços e números
 
-Está tudo em `index.html`, em português e fácil de localizar pelos comentários
-(`<!-- ===== SERVIÇOS ===== -->`, etc.).
+Cada frente tem o seu arquivo, e dentro dele os comentários
+(`<!-- ===== SERVIÇOS ===== -->`, etc.) marcam cada bloco:
+
+| O que você quer mudar | Arquivo |
+|------------------------|---------|
+| Frase de abertura, números de topo, "Sobre" | `index.html` |
+| Passos do BOT, formas de entrada, curva de honorários, terreno regulatório | `operacao-brasil.html` |
+| Preço do Diagnóstico, BRIO, palestras, treinamentos | `gestao.html` |
+| Qualquer um dos acima, em inglês | o arquivo equivalente em `en/` |
+
+#### Operação no Brasil — o que provavelmente vai mudar primeiro
+
+- **Os três passos** (Market Review → Build → Operate &amp; Transfer) estão na `<ol class="ia-list">`.
+  Nenhum tem preço na tela: o valor sai do Market Review, caso a caso.
+- **A curva de honorários** é o bloco `<figure class="curve">`. Cada ano tem duas barras, e a
+  altura é o `--h` no `style`. Se mudar o desenho comercial, mude as alturas junto —
+  e a linha `.curve-note` já avisa que o gráfico é ilustrativo.
+- **O terreno regulatório** (`<ul class="terreno">`) cita ANVISA, MAPA/SIF, rotulagem, registro
+  de capital estrangeiro e GACC. **Confirme com o escritório jurídico antes de tratar
+  qualquer prazo como compromisso** — a nota abaixo da lista diz exatamente isso ao visitante.
+- **A prova** não nomeia a empresa, por confidencialidade. Se um dia houver autorização
+  para nomear, é o bloco `<section id="prova">` — e o mesmo em `en/brazil-operations.html`.
+
+> ⚠️ **Sobre o papel:** o site diz **administrador** e **procurador residente** — não
+> "advogado" nem "consultor jurídico". No Brasil "advogado" é título registrado na OAB;
+> usar essa palavra no site seria impreciso e arriscado. O trabalho jurídico é dos
+> escritórios parceiros, e o bloco `.nota` da seção "O nosso papel" deixa isso explícito.
+> **Não troque esses termos.**
 
 #### Diagnóstico de Gestão
 
-É a porta de entrada comercial: faixa navy no topo da seção Serviços, com preço na tela.
-Fica em `index.html`, no bloco `<div class="diagnostico" id="diagnostico">`.
+É a porta de entrada comercial da frente brasileira: faixa navy no topo da seção Serviços,
+com preço na tela. Fica em `gestao.html`, no bloco `<div class="diagnostico" id="diagnostico">`.
 
 - **Preço:** `R$ 43.900` — dentro de `<span class="diag-price">`
 - **Reembolso:** a linha em dourado (`class="diag-meta-hi"`) diz que 100% do valor é
@@ -420,7 +514,7 @@ Fica em `index.html`, no bloco `<div class="diagnostico" id="diagnostico">`.
 
 #### Método BRIO — duas vertentes
 
-O BRIO aparece em duas colunas com uma espinha de letras no meio: à esquerda a leitura
+Fica em `gestao.html`. O BRIO aparece em duas colunas com uma espinha de letras no meio: à esquerda a leitura
 original (mentoria de líder: Brilhante, Resiliente, Inovador, Obsessivo), à direita a
 aplicação na empresa (**B**ase, **R**esultado, **I**nstrumentos, **O**peração).
 
@@ -446,19 +540,20 @@ $html = [System.IO.File]::ReadAllText("$root\index.html", [System.Text.Encoding]
 $css  = [System.IO.File]::ReadAllText("$root\css\styles.css", [System.Text.Encoding]::UTF8)
 $js   = [System.IO.File]::ReadAllText("$root\js\main.js", [System.Text.Encoding]::UTF8)
 $antes = $html.Length
-$html = $html.Replace('<link rel="stylesheet" href="css/styles.css?v=5" />', "<style>`n$css`n  </style>")
+$html = $html.Replace('<link rel="stylesheet" href="css/styles.css?v=6" />', "<style>`n$css`n  </style>")
 $html = $html.Replace('<script src="js/main.js"></script>', "<script>`n$js`n  </script>")
 if ($html.Length -le $antes) { "ERRO: nada foi substituido - confira o ?v= do link do CSS" }
 else { [System.IO.File]::WriteAllText("$root\lucas-muller-publico.html", $html, $utf8); "OK" }
 ```
 
 > ⚠️ O `?v=` está escrito dentro do script. Se você subir o número do cache-buster
-> no `index.html` (de `?v=5` para `?v=6`), **troque também aqui** — senão o script
+> no `index.html` (de `?v=6` para `?v=7`), **troque também aqui** — senão o script
 > não acha o link, não embute o CSS e a cópia sai sem estilo. A linha do `if` acima
 > avisa quando isso acontece.
 
-A cópia de arquivo único é da **home apenas**. A página `ia.html` e os artigos não
-entram nela — ela existe para anexar em e-mail, não para levar o site inteiro.
+A cópia de arquivo único é da **home apenas**. As páginas `operacao-brasil.html`,
+`gestao.html`, `ia.html`, as versões em inglês e os artigos não entram nela — ela existe
+para anexar em e-mail, não para levar o site inteiro.
 
 ---
 

@@ -1,36 +1,80 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- ===== Home ===== -->
   <url>
     <loc>https://mullercapital.net/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mullercapital.net/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mullercapital.net/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mullercapital.net/" />
+    <lastmod>2026-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://mullercapital.net/ia.html</loc>
-    <lastmod>2026-08-31</lastmod>
+    <loc>https://mullercapital.net/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mullercapital.net/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mullercapital.net/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mullercapital.net/" />
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- ===== Operação no Brasil (Build-Operate-Transfer) ===== -->
+  <url>
+    <loc>https://mullercapital.net/operacao-brasil.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mullercapital.net/operacao-brasil.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mullercapital.net/en/brazil-operations.html" />
+    <lastmod>2026-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://mullercapital.net/artigos/</loc>
+    <loc>https://mullercapital.net/en/brazil-operations.html</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://mullercapital.net/operacao-brasil.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://mullercapital.net/en/brazil-operations.html" />
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- ===== Páginas de serviço em português ===== -->
+  <url>
+    <loc>https://mullercapital.net/gestao.html</loc>
+    <lastmod>2026-09-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://mullercapital.net/ia.html</loc>
+    <lastmod>2026-09-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- ===== Artigos ===== -->
+  <url>
+    <loc>https://mullercapital.net/artigos/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <!-- Adicione uma linha destas para cada artigo novo -->
   <url>
     <loc>https://mullercapital.net/artigos/ia-decisao-executiva.html</loc>
     <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mullercapital.net/artigos/cultura-do-futuro.html</loc>
     <lastmod>2026-08-27</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://mullercapital.net/artigos/preparacao-negociacao.html</loc>
     <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.6</priority>
   </url>
 </urlset>

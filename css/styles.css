@@ -1350,8 +1350,158 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
   .lightbox-next { right: 8px; }
 }
 
+/* =========================================================
+   TROCA DE IDIOMA (PT / EN)
+   O item fica dentro da .nav-menu para funcionar também no celular.
+   ========================================================= */
+.nav-lang a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+.nav-lang a:hover { border-color: var(--gold); color: var(--gold) !important; }
+.nav-lang-globe { font-size: 0.9rem; line-height: 1; }
+
+/* =========================================================
+   OPERAÇÃO NO BRASIL — as formas de entrar
+   Três cartões em vez de dois: distribuir, construir, comprar.
+   ========================================================= */
+.cards--three { grid-template-columns: repeat(3, 1fr); }
+
+/* rodapé comparativo de cada forma de entrada (velocidade / controle / custo) */
+.shape-meta {
+  list-style: none;
+  display: grid;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.shape-meta li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.shape-meta strong { color: var(--ink); font-weight: 600; }
+
+/* A faixa da Operação no Brasil reaproveita o visual do Diagnóstico
+   (.diagnostico). A classe abaixo existe só para ajustes pontuais. */
+.faixa-bot .diag-price { font-size: 1.85rem; }
+
+/* =========================================================
+   TERRENO REGULATÓRIO — o que trava uma entrada no setor de alimentos
+   ========================================================= */
+.terreno {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.terreno li {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.terreno strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.02rem;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.terreno span { display: block; color: var(--slate); font-size: 0.9rem; line-height: 1.55; }
+
+/* =========================================================
+   CURVA DE HONORÁRIOS — o honorário cai enquanto a receita sobe.
+   É a transferência desenhada no dinheiro, não só na promessa.
+   ========================================================= */
+.curve {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 30px 28px 22px;
+  margin: 0;
+}
+.curve-title { text-align: center; color: var(--slate); font-size: 1.05rem; margin-bottom: 26px; }
+.curve-title strong { color: var(--navy); font-family: var(--font-display); }
+.curve-plot { display: flex; gap: 14px; align-items: flex-end; }
+.curve-year { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.curve-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  height: 190px;
+  width: 100%;
+}
+.curve-bar {
+  width: 26px;
+  max-width: 28%;
+  height: 0;
+  border-radius: 6px 6px 0 0;
+  transition: height 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.curve.in-view .curve-bar { height: var(--h); }
+.curve-bar--fee { background: linear-gradient(180deg, var(--gold), var(--gold-dark)); }
+.curve-bar--rev { background: linear-gradient(180deg, var(--navy-600), var(--navy)); }
+.curve-label { font-size: 0.85rem; color: var(--muted); }
+.curve-legend {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+  color: var(--slate);
+}
+.curve-legend li { display: flex; align-items: center; gap: 8px; }
+.curve-legend li::before { content: ""; width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.curve-legend .is-fee::before { background: var(--gold); }
+.curve-legend .is-rev::before { background: var(--navy); }
+.curve-note { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 14px; line-height: 1.6; }
+
+/* =========================================================
+   NOTA — letra miúda honesta (o que o serviço NÃO é)
+   ========================================================= */
+.nota {
+  max-width: 760px;
+  margin: 30px auto 0;
+  padding: 18px 22px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.89rem;
+  line-height: 1.65;
+  text-align: center;
+}
+.nota strong { color: var(--ink); }
+
+/* faixa de três blocos (Gestão · IA · Artigos) */
+.explore--three { grid-template-columns: repeat(3, 1fr); }
+
 /* ===================== RESPONSIVE ===================== */
 @media (max-width: 900px) {
+  .cards--three { grid-template-columns: 1fr; }
+  .explore--three { grid-template-columns: 1fr; }
+  .curve-bars { height: 150px; }
+  .curve-bar { width: 20px; }
   .hero-grid,
   .about-grid,
   .formacao-grid,
@@ -1409,6 +1559,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
   .nav-menu li { border-top: 1px solid rgba(255,255,255,0.08); }
   .nav-menu a { display: block; padding: 14px 0; }
   .nav-cta { text-align: center; margin-top: 12px; }
+  /* a pílula do idioma não deve esticar na largura toda do menu aberto */
+  .nav-lang { border-top: none !important; }
+  .nav-lang a { display: inline-flex; margin-top: 14px; padding: 9px 16px; }
 }
 
 @media (max-width: 560px) {
@@ -1431,4 +1584,10 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
   .gallery-item--media { grid-column: span 1; }
   .contact-form { grid-template-columns: 1fr; padding: 24px; }
   .hero-trust { gap: 20px; }
+  .terreno { grid-template-columns: 1fr; }
+  .curve { padding: 24px 18px 18px; }
+  .curve-plot { gap: 8px; }
+  .curve-bars { height: 130px; gap: 4px; }
+  .curve-bar { width: 15px; }
+  .curve-label { font-size: 0.76rem; }
 }

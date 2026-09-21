@@ -3,24 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Planejamento Estratégico e Sistemas de Gestão | Muller Capital</title>
-  <meta name="description" content="Consultoria, palestras e treinamentos em planejamento estratégico e sistemas de gestão de desempenho — com Lucas Müller, executivo com +15 anos em mercados globais." />
+  <title>Muller Capital — Construímos e operamos negócios no Brasil</title>
+  <meta name="description" content="Operação de ponta a ponta no Brasil: entrada de empresas estrangeiras no modelo Build-Operate-Transfer e sistemas de gestão de desempenho para empresas brasileiras." />
   <meta name="author" content="Lucas Müller" />
   <!-- Site público: indexável por buscadores -->
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://mullercapital.net/" />
 
+  <!-- Versões por idioma. A home em inglês fica em /en/. -->
+  <link rel="alternate" hreflang="pt-BR" href="https://mullercapital.net/" />
+  <link rel="alternate" hreflang="en" href="https://mullercapital.net/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://mullercapital.net/" />
+
   <!-- Open Graph / compartilhamento social -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mullercapital.net/" />
   <meta property="og:site_name" content="Muller Capital" />
-  <meta property="og:title" content="Muller Capital — Planejamento Estratégico e Gestão" />
-  <meta property="og:description" content="Consultoria, palestras e treinamentos em planejamento estratégico, sistemas de gestão de desempenho e negociação global, com Lucas Müller." />
+  <meta property="og:title" content="Muller Capital — Construímos e operamos negócios no Brasil" />
+  <meta property="og:description" content="Entrada de empresas estrangeiras no Brasil operada de ponta a ponta, e sistemas de gestão de desempenho para empresas brasileiras." />
   <meta property="og:image" content="https://mullercapital.net/assets/lucas.jpg" />
   <meta property="og:locale" content="pt_BR" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Muller Capital — Planejamento Estratégico e Gestão" />
-  <meta name="twitter:description" content="Consultoria, palestras e treinamentos em planejamento estratégico, sistemas de gestão de desempenho e negociação global, com Lucas Müller." />
+  <meta name="twitter:title" content="Muller Capital — Construímos e operamos negócios no Brasil" />
+  <meta name="twitter:description" content="Entrada de empresas estrangeiras no Brasil operada de ponta a ponta, e sistemas de gestão de desempenho para empresas brasileiras." />
   <meta name="twitter:image" content="https://mullercapital.net/assets/lucas.jpg" />
   <meta name="theme-color" content="#0f1f33" />
 
@@ -28,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <!-- ?v=5 = "cache-buster": muda o número a cada alteração no CSS,
+  <!-- ?v=6 = "cache-buster": muda o número a cada alteração no CSS,
        senão quem já visitou o site continua vendo o estilo antigo. -->
   <style>
 /* =========================================================
@@ -1383,8 +1389,158 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
   .lightbox-next { right: 8px; }
 }
 
+/* =========================================================
+   TROCA DE IDIOMA (PT / EN)
+   O item fica dentro da .nav-menu para funcionar também no celular.
+   ========================================================= */
+.nav-lang a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+.nav-lang a:hover { border-color: var(--gold); color: var(--gold) !important; }
+.nav-lang-globe { font-size: 0.9rem; line-height: 1; }
+
+/* =========================================================
+   OPERAÇÃO NO BRASIL — as formas de entrar
+   Três cartões em vez de dois: distribuir, construir, comprar.
+   ========================================================= */
+.cards--three { grid-template-columns: repeat(3, 1fr); }
+
+/* rodapé comparativo de cada forma de entrada (velocidade / controle / custo) */
+.shape-meta {
+  list-style: none;
+  display: grid;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.shape-meta li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.shape-meta strong { color: var(--ink); font-weight: 600; }
+
+/* A faixa da Operação no Brasil reaproveita o visual do Diagnóstico
+   (.diagnostico). A classe abaixo existe só para ajustes pontuais. */
+.faixa-bot .diag-price { font-size: 1.85rem; }
+
+/* =========================================================
+   TERRENO REGULATÓRIO — o que trava uma entrada no setor de alimentos
+   ========================================================= */
+.terreno {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+.terreno li {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--gold);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.terreno strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1.02rem;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.terreno span { display: block; color: var(--slate); font-size: 0.9rem; line-height: 1.55; }
+
+/* =========================================================
+   CURVA DE HONORÁRIOS — o honorário cai enquanto a receita sobe.
+   É a transferência desenhada no dinheiro, não só na promessa.
+   ========================================================= */
+.curve {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 30px 28px 22px;
+  margin: 0;
+}
+.curve-title { text-align: center; color: var(--slate); font-size: 1.05rem; margin-bottom: 26px; }
+.curve-title strong { color: var(--navy); font-family: var(--font-display); }
+.curve-plot { display: flex; gap: 14px; align-items: flex-end; }
+.curve-year { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.curve-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+  height: 190px;
+  width: 100%;
+}
+.curve-bar {
+  width: 26px;
+  max-width: 28%;
+  height: 0;
+  border-radius: 6px 6px 0 0;
+  transition: height 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.curve.in-view .curve-bar { height: var(--h); }
+.curve-bar--fee { background: linear-gradient(180deg, var(--gold), var(--gold-dark)); }
+.curve-bar--rev { background: linear-gradient(180deg, var(--navy-600), var(--navy)); }
+.curve-label { font-size: 0.85rem; color: var(--muted); }
+.curve-legend {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 0.86rem;
+  color: var(--slate);
+}
+.curve-legend li { display: flex; align-items: center; gap: 8px; }
+.curve-legend li::before { content: ""; width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.curve-legend .is-fee::before { background: var(--gold); }
+.curve-legend .is-rev::before { background: var(--navy); }
+.curve-note { text-align: center; color: var(--muted); font-size: 0.84rem; margin-top: 14px; line-height: 1.6; }
+
+/* =========================================================
+   NOTA — letra miúda honesta (o que o serviço NÃO é)
+   ========================================================= */
+.nota {
+  max-width: 760px;
+  margin: 30px auto 0;
+  padding: 18px 22px;
+  border: 1px dashed var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.89rem;
+  line-height: 1.65;
+  text-align: center;
+}
+.nota strong { color: var(--ink); }
+
+/* faixa de três blocos (Gestão · IA · Artigos) */
+.explore--three { grid-template-columns: repeat(3, 1fr); }
+
 /* ===================== RESPONSIVE ===================== */
 @media (max-width: 900px) {
+  .cards--three { grid-template-columns: 1fr; }
+  .explore--three { grid-template-columns: 1fr; }
+  .curve-bars { height: 150px; }
+  .curve-bar { width: 20px; }
   .hero-grid,
   .about-grid,
   .formacao-grid,
@@ -1442,6 +1598,9 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
   .nav-menu li { border-top: 1px solid rgba(255,255,255,0.08); }
   .nav-menu a { display: block; padding: 14px 0; }
   .nav-cta { text-align: center; margin-top: 12px; }
+  /* a pílula do idioma não deve esticar na largura toda do menu aberto */
+  .nav-lang { border-top: none !important; }
+  .nav-lang a { display: inline-flex; margin-top: 14px; padding: 9px 16px; }
 }
 
 @media (max-width: 560px) {
@@ -1464,6 +1623,12 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
   .gallery-item--media { grid-column: span 1; }
   .contact-form { grid-template-columns: 1fr; padding: 24px; }
   .hero-trust { gap: 20px; }
+  .terreno { grid-template-columns: 1fr; }
+  .curve { padding: 24px 18px 18px; }
+  .curve-plot { gap: 8px; }
+  .curve-bars { height: 130px; gap: 4px; }
+  .curve-bar { width: 15px; }
+  .curve-label { font-size: 0.76rem; }
 }
 
   </style>
@@ -1479,7 +1644,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
     "url": "https://mullercapital.net/",
     "logo": "https://mullercapital.net/assets/muller-capital.png",
     "image": "https://mullercapital.net/assets/lucas.jpg",
-    "description": "Consultoria, palestras e treinamentos em planejamento estratégico, sistemas de gestão de desempenho, negociação global e liderança.",
+    "description": "Operação de ponta a ponta no Brasil: entrada de empresas estrangeiras no modelo Build-Operate-Transfer, com foco no setor de alimentos, e sistemas de gestão de desempenho para empresas brasileiras.",
     "email": "lmuller@mullercapital.net",
     "telephone": "+55-41-98411-7807",
     "address": {
@@ -1490,14 +1655,17 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
     },
     "sameAs": ["https://www.linkedin.com/in/losmuller"],
     "areaServed": { "@type": "Country", "name": "Brasil" },
+    "availableLanguage": ["pt-BR", "en", "es"],
     "knowsAbout": [
+      "Entrada de empresas estrangeiras no Brasil",
+      "Build-Operate-Transfer",
+      "Constituição e operação de subsidiária no Brasil",
+      "Representante legal e administrador residente",
+      "Regulação de alimentos no Brasil (ANVISA, MAPA/SIF)",
       "Planejamento estratégico",
       "Gestão de desempenho",
-      "Sistema de indicadores",
       "Indicadores de desempenho (KPIs)",
-      "Governança de execução",
       "Negociação internacional",
-      "Liderança de equipes globais",
       "Procurement e gestão de fornecedores",
       "Inteligência artificial aplicada a negócios"
     ],
@@ -1505,7 +1673,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
       "@type": "Person",
       "@id": "https://mullercapital.net/#lucas-muller",
       "name": "Lucas Müller",
-      "jobTitle": "Consultor e palestrante em planejamento estratégico",
+      "jobTitle": "Executivo de operações e planejamento estratégico",
       "url": "https://mullercapital.net/",
       "image": "https://mullercapital.net/assets/lucas.jpg",
       "sameAs": ["https://www.linkedin.com/in/losmuller"],
@@ -1541,17 +1709,17 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
         <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Abrir menu">
           <span></span><span></span><span></span>
         </button>
-        <!-- NAV enxuta: 8 itens. "IA" e "Artigos" agora são páginas próprias.
-             "Em ação" e "Formação" saíram do menu (continuam na página, ao rolar). -->
+        <!-- NAV: as duas frentes do negócio vêm primeiro (Operação Brasil e Gestão).
+             O último item é a troca de idioma — leva para a home em inglês. -->
         <ul class="nav-menu" id="nav-menu">
           <li><a href="#sobre">Sobre</a></li>
-          <li><a href="#gestao">Gestão</a></li>
-          <li><a href="#metodo">Método</a></li>
-          <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#resultados">Resultados</a></li>
+          <li><a href="operacao-brasil.html">Operação Brasil</a></li>
+          <li><a href="gestao.html">Gestão</a></li>
           <li><a href="ia.html">IA</a></li>
           <li><a href="artigos/index.html">Artigos</a></li>
+          <li><a href="#resultados">Resultados</a></li>
           <li><a href="#contato" class="nav-cta">Fale comigo</a></li>
+          <li class="nav-lang"><a href="en/index.html" hreflang="en" lang="en"><span class="nav-lang-globe" aria-hidden="true">🌐</span> EN</a></li>
         </ul>
       </nav>
     </div>
@@ -1562,21 +1730,23 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
     <div class="container">
       <div class="hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Planejamento Estratégico · Negociação Global · Liderança</p>
-        <h1>Transformo experiência executiva global em <span class="accent">estratégia que gera resultado</span>.</h1>
+        <p class="eyebrow">Operação · Gestão · Crescimento</p>
+        <h1>Não assessoramos empresas. <span class="accent">Operamos.</span></h1>
         <p class="lead">
-          Sou Lucas Müller, executivo com mais de 15 anos liderando estratégia, sourcing e crescimento
-          em mercados globais. Ajudo empresas e líderes a planejar melhor, decidir com clareza e executar
-          com disciplina — por meio de palestras, treinamentos e consultoria.
+          A Muller Capital constrói, dirige e faz crescer operações no Brasil. Para a empresa
+          estrangeira que quer entrar no país, assumimos a operação inteira — da constituição
+          à transferência, em cinco anos. Para a empresa brasileira, instalamos o sistema de
+          gestão que transforma plano em rotina.
         </p>
         <div class="hero-actions">
-          <a href="#contato" class="btn btn-primary">Solicitar proposta</a>
-          <a href="#servicos" class="btn btn-ghost">Conhecer os serviços</a>
+          <a href="operacao-brasil.html" class="btn btn-primary">Entrar no Brasil</a>
+          <a href="gestao.html" class="btn btn-ghost">Gestão para empresas brasileiras</a>
         </div>
         <ul class="hero-trust">
-          <li><strong>+15</strong> anos gerando negócios</li>
-          <li><strong>R$ 2,5 bi</strong> em negócios</li>
+          <li><strong>+15</strong> anos dirigindo operações</li>
+          <li><strong>R$ 2,5 bi</strong> negociados</li>
           <li><strong>+25</strong> países de atuação</li>
+          <li><strong>5x</strong> de receita em 5 anos</li>
         </ul>
       </div>
       <div class="hero-figure">
@@ -1596,7 +1766,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
   <!-- ===================== LOGOS / CREDIBILIDADE ===================== -->
   <section class="logos" aria-label="Experiência com organizações globais">
     <div class="container">
-      <p class="logos-label">Experiência construída atendendo e negociando com líderes globais</p>
+      <p class="logos-label">Experiência construída na cadeia global de alimentos</p>
     </div>
     <div class="logos-marquee">
       <ul class="logos-track">
@@ -1616,325 +1786,117 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
     </div>
   </section>
 
-  <!-- ===================== SOBRE ===================== -->
+  <!-- ===================== SOBRE =====================
+       Escrito em terceira pessoa: é a Muller Capital apresentando
+       o executivo que assume a operação, não um currículo em primeira pessoa. -->
   <section id="sobre" class="section">
     <div class="container about-grid">
       <div class="about-intro">
-        <p class="section-eyebrow">Sobre</p>
-        <h2>Estratégia testada na prática, em escala global.</h2>
+        <p class="section-eyebrow">Quem opera</p>
+        <h2>Quem assume a cadeira é quem já sentou nela.</h2>
       </div>
       <div class="about-body">
         <p>
-          Atuo há mais de 15 anos conectando <strong>estratégia, negociação e liderança</strong>,
-          com responsabilidade direta sobre P&amp;L, equipes multifuncionais e operações em China, Índia,
-          Europa, Estados Unidos e América Latina.
+          <strong>Lucas Müller</strong> atua há mais de 15 anos conectando
+          <strong>estratégia, negociação e liderança</strong>, com responsabilidade direta sobre
+          P&amp;L, equipes multifuncionais e operações em China, Índia, Europa, Estados Unidos e
+          América Latina.
         </p>
         <p>
-          Como Diretor de Negócios, lidero <strong>27 profissionais</strong> diretamente e faço parte do
-          <strong>Board Global</strong>, contribuindo para decisões de crescimento, capital e portfólio.
-          Negociei mais de <strong>R$ 2,5 bilhões</strong> em transações em minha carreira e geri
+          Como Diretor de Negócios, liderou <strong>27 profissionais</strong> e integrou o
+          <strong>Board Global</strong>, contribuindo para decisões de crescimento, capital e
+          portfólio. Negociou mais de <strong>R$ 2,5 bilhões</strong> em transações e conduziu
           <strong>mais de 2.000 acordos comerciais</strong> com clientes e fornecedores em
-          <strong>mais de 25 países</strong>, conduzindo um crescimento de <strong>400% em cinco anos</strong>.
+          <strong>mais de 25 países</strong>.
         </p>
         <p>
-          Levo essa vivência para a sala de aula, o palco e a mesa de reunião: traduzo planejamento
-          estratégico em <strong>decisões executáveis</strong>, removendo o ruído entre shareholders
-          &amp; o time, com método, dados e foco em resultado. Tudo isso sustentado por formação
-          executiva em Oxford, London School of Economics, MIT Sloan, SDA Bocconi e TUM.
+          Dirigiu no Brasil a operação de um grupo estrangeiro do setor de alimentos: entrou como
+          executivo responsável, montou estrutura, time e carteira de clientes, e levou o negócio
+          de <strong>R$ 750 mil investidos a mais de R$ 40 milhões</strong> de receita em cinco anos.
+          É essa experiência — a de <strong>operar</strong>, não a de recomendar — que sustenta o
+          trabalho da Muller Capital.
         </p>
         <blockquote class="about-highlight">
-          Com um investimento de <strong>R$ 750 mil</strong>, transformei um negócio em uma operação de
-          <strong>+R$ 40 milhões em 5 anos</strong> — estratégia certa, executada com disciplina
-          &amp; com foco em resultados palpáveis.
+          O modelo que oferecemos a empresas estrangeiras não é uma proposta teórica.
+          É <strong>o que já foi feito</strong>: assumir a operação brasileira de um grupo de fora,
+          construí-la do zero e multiplicá-la por cinco em cinco anos.
         </blockquote>
         <ul class="about-points">
-          <li>Planejamento estratégico e execução disciplinada</li>
+          <li>Constituição, conformidade e operação de subsidiária no Brasil</li>
+          <li>Direção de P&amp;L, equipe e carteira com meta de crescimento</li>
           <li>Negociação internacional e gestão de stakeholders C-level &amp; investidores</li>
-          <li>Liderança de equipes globais e desenvolvimento de talentos</li>
-          <li>Diagnóstico financeiro, oportunidades de redução de custo e resiliência da cadeia de abastecimento</li>
+          <li>Planejamento estratégico e sistemas de gestão de desempenho</li>
         </ul>
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       NOVA SEÇÃO — O GANCHO: GESTÃO DE DESEMPENHO
+       OPERAÇÃO NO BRASIL — a frente principal (Build · Operate · Transfer)
+       A página completa é operacao-brasil.html.
        ========================================================= -->
-  <section id="gestao" class="section section--alt">
-    <div class="container">
-      <div class="gestao-head">
-        <p class="section-eyebrow">Gestão de desempenho</p>
-        <h2>
-          O plano estratégico costuma estar certo. O que falta é o sistema que transforma esse plano
-          em rotina — e que mostra, antes do fechamento, se ele está funcionando.
-        </h2>
-        <p>
-          A maior parte das empresas mede alguma coisa. Poucas medem as coisas certas, e menos ainda
-          sabem dizer de onde vem cada número, quem responde por ele e o que acontece quando ele piora.
-          A dificuldade quase nunca é montar um painel — é decidir o que deveria estar dentro dele.
-        </p>
-      </div>
-
-      <p class="sintomas-label">Como isso costuma aparecer no dia a dia</p>
-      <ul class="sintomas">
-        <li>O número só aparece no fechamento — e vem do contador, não da operação.</li>
-        <li>Cada diretor chega na reunião com a própria planilha, e os números não batem.</li>
-        <li>A reunião mensal discute o que aconteceu, não o que fazer a partir daqui.</li>
-        <li>As metas estão no plano estratégico e não aparecem em nenhuma rotina semanal.</li>
-        <li>Quando o resultado cai, a conversa vira busca por culpado em vez de busca pela causa.</li>
-        <li>Ninguém sabe dizer, sem pensar, qual indicador é responsabilidade de quem.</li>
-        <li>Se o diretor tira férias, a área simplesmente deixa de ser acompanhada.</li>
-      </ul>
-
-      <p class="sintomas-fecho">
-        Se três ou mais soam familiares, o gargalo provavelmente não está no time. Está na ausência de um
-        sistema que mostre, <strong>a tempo de corrigir</strong>, se o esforço está indo para o lugar certo.
-      </p>
-      <p class="gestao-cta">
-        <a href="#diagnostico">Ver como começamos: o Diagnóstico de Gestão &rarr;</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       MÉTODO BRIO — AGORA EM DUAS VERTENTES
-       ========================================================= -->
-  <section id="metodo" class="section section--brio">
+  <section id="operacao" class="section section--alt">
     <div class="container">
       <div class="section-head">
-        <p class="section-eyebrow">Metodologia</p>
-        <h2>O método <span class="brio-word">BRIO</span></h2>
+        <p class="section-eyebrow">Para empresas estrangeiras</p>
+        <h2>Sua operação no Brasil — construída, dirigida e devolvida.</h2>
         <p class="section-sub">
-          <em>bri.o</em> — sentimento de honra, dignidade, valor e amor próprio; disposição, energia e
-          vivacidade; o sentimento que induz a cumprir um dever com perfeição.
+          Você não precisa de um sócio local. Precisa de um operador com data de saída.
         </p>
       </div>
 
-      <blockquote class="brio-quote">
-        “Ter brio é não aceitar a derrota facilmente. É ter força e esperança de que vai alcançar seus objetivos.”
-        <cite>— Clóvis de Barros Filho</cite>
-      </blockquote>
-
-      <!-- Cabeçalhos das duas vertentes -->
-      <div class="brio-heads">
-        <div class="brio-head brio-head--left">
-          <span class="brio-head-tag">Vertente 1 · Mentoria</span>
-          <h3>No líder</h3>
-          <p>Sparring e mentoria para C-level, founders e conselho. O BRIO como postura de quem decide.</p>
-        </div>
-        <div aria-hidden="true"></div>
-        <div class="brio-head brio-head--right">
-          <span class="brio-head-tag">Vertente 2 · Consultoria</span>
-          <h3>Na empresa</h3>
-          <p>Instalação do sistema de gestão de desempenho. O BRIO como rotina que a operação segue.</p>
-        </div>
-      </div>
-
-      <!-- B -->
-      <div class="brio-row">
-        <span class="brio-big" aria-hidden="true">B</span>
-        <div class="brio-side brio-side--left">
-          <span class="brio-side-tag">No líder</span>
-          <h4>Brilhante</h4>
-          <p>De extrema originalidade e inventividade: soluções únicas e excelentes para seus clientes.</p>
-        </div>
-        <div class="brio-side brio-side--right">
-          <span class="brio-side-tag">Na empresa</span>
-          <h4>Base</h4>
-          <p>Onde a empresa está de verdade. O que já se mede, de onde vem cada número, e o que hoje é opinião circulando como dado.</p>
-          <span class="brio-out">Retrato honesto da situação atual</span>
-        </div>
-      </div>
-
-      <!-- R -->
-      <div class="brio-row">
-        <span class="brio-big" aria-hidden="true">R</span>
-        <div class="brio-side brio-side--left">
-          <span class="brio-side-tag">No líder</span>
-          <h4>Resiliente</h4>
-          <p>Flexibilidade para se adaptar a mudanças e lidar com desafios sob pressão.</p>
-        </div>
-        <div class="brio-side brio-side--right">
-          <span class="brio-side-tag">Na empresa</span>
-          <h4>Resultado</h4>
-          <p>Onde se quer chegar e o que precisa ser verdade para chegar lá. Do resultado desejado para trás, até os poucos indicadores que cada área de fato controla.</p>
-          <span class="brio-out">Árvore de indicadores, com meta e dono</span>
-        </div>
-      </div>
-
-      <!-- I -->
-      <div class="brio-row">
-        <span class="brio-big" aria-hidden="true">I</span>
-        <div class="brio-side brio-side--left">
-          <span class="brio-side-tag">No líder</span>
-          <h4>Inovador</h4>
-          <p>Aplica novas ideias para melhorar cenários &amp; gerar resultados concretos.</p>
-        </div>
-        <div class="brio-side brio-side--right">
-          <span class="brio-side-tag">Na empresa</span>
-          <h4>Instrumentos</h4>
-          <p>Como enxergar sem esperar o fechamento. Cálculo, fonte, frequência e responsável de cada indicador — e o painel onde eles vivem.</p>
-          <span class="brio-out">Painel rodando com dado real</span>
-        </div>
-      </div>
-
-      <!-- O -->
-      <div class="brio-row">
-        <span class="brio-big" aria-hidden="true">O</span>
-        <div class="brio-side brio-side--left">
-          <span class="brio-side-tag">No líder</span>
-          <h4>Obsessivo</h4>
-          <p>Necessidade intensa de realizar, com compromisso vital pela entrega.</p>
-        </div>
-        <div class="brio-side brio-side--right">
-          <span class="brio-side-tag">Na empresa</span>
-          <h4>Operação</h4>
-          <p>Como corrigir a rota. Cadência de reuniões, quem decide o quê, e o que acontece quando um indicador fica vermelho.</p>
-          <span class="brio-out">Rotina de gestão que se sustenta sem você</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- A seção de IA fica em ia.html (página própria).
-       Na home ela reaparece resumida, na faixa depois dos Serviços. -->
-
-  <!-- ===================== SERVIÇOS ===================== -->
-  <section id="servicos" class="section section--alt">
-    <div class="container">
-      <div class="section-head">
-        <p class="section-eyebrow">Serviços</p>
-        <h2>Por onde começar — e como seguir.</h2>
-        <p class="section-sub">Um diagnóstico curto abre o caminho. Depois, o formato que sua empresa precisa.</p>
-      </div>
-
-      <!-- =====================================================
-           FAIXA: DIAGNÓSTICO DE GESTÃO (porta de entrada)
-           =====================================================
-           ⚠️ PREÇO ABAIXO É PLACEHOLDER — inventado só para você
-           avaliar o layout. Trocar pelo valor real, ou substituir o
-           bloco .diag-price por "Sob consulta" (ver README do commit).
-      -->
-      <div class="diagnostico" id="diagnostico">
+      <div class="diagnostico faixa-bot" id="bot">
         <div>
-          <span class="diag-tag">Porta de entrada</span>
-          <h3>Diagnóstico de Gestão</h3>
+          <span class="diag-tag">Build · Operate · Transfer</span>
+          <h3>Entrar no Brasil sem depender de um parceiro local</h3>
           <p class="diag-desc">
-            Três semanas para responder a duas perguntas que a maioria das empresas não consegue responder
-            com segurança: <strong>o que precisa ser medido</strong> para chegar ao resultado que vocês
-            querem, e <strong>o que falta hoje</strong> para conseguir enxergar isso a tempo de corrigir.
+            A empresa é <strong>sua desde o primeiro dia</strong>. Entramos como administrador e
+            representante legal residente — a figura que a lei brasileira exige de todo sócio
+            estrangeiro — e dirigimos a operação até ela andar sozinha. No fim do mandato,
+            nada muda de dono: o que sai de cena somos nós.
           </p>
           <ul class="diag-list">
-            <li>Mapeamento do que já se mede — e do que circula como dado sem ser dado</li>
-            <li>Árvore de indicadores: do resultado desejado até o que cada área controla</li>
-            <li>Meta e dono definidos para cada número que importa</li>
-            <li>Plano de instalação: o que fazer, em que ordem, com que esforço</li>
+            <li><strong>Build</strong> — estrutura societária, registros, licenças, banco e primeiras contratações</li>
+            <li><strong>Operate</strong> — P&amp;L, time, clientes e plano de crescimento sob nossa direção</li>
+            <li><strong>Transfer</strong> — formamos o sucessor brasileiro e entregamos a operação rodando</li>
           </ul>
         </div>
         <div class="diag-box">
-          <span class="diag-price-label">Investimento</span>
-          <span class="diag-price">R$ 43.900</span>
-          <span class="diag-price-unit">valor fechado, sem hora extra</span>
+          <span class="diag-price-label">Mandato</span>
+          <span class="diag-price">5 anos</span>
+          <span class="diag-price-unit">do registro à transferência</span>
           <ul class="diag-meta">
-            <li><span>Prazo</span> 3 semanas</li>
-            <li><span>Formato</span> remoto ou presencial</li>
-            <li><span>Entrega</span> relatório + árvore de indicadores + plano</li>
-            <li class="diag-meta-hi"><span>Reembolso</span> 100% do valor reembolsável em caso de tornar-se Projeto</li>
+            <li><span>Setor</span> Alimentos e cadeia relacionada</li>
+            <li><span>Papel</span> Administrador e procurador residente</li>
+            <li><span>Começo</span> Market Review — estudo de entrada</li>
+            <li class="diag-meta-hi"><span>Societário</span> Sem participação: 100% da empresa segue sua</li>
           </ul>
-          <a href="#contato" class="btn btn-primary btn-block">Começar pelo diagnóstico</a>
+          <a href="operacao-brasil.html" class="btn btn-primary btn-block">Ver como funciona</a>
         </div>
-      </div>
-
-      <div class="cards">
-        <!-- Palestras -->
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">🎤</div>
-          <h3>Palestras &amp; Keynotes</h3>
-          <p>Conteúdo inspirador e prático para eventos corporativos, convenções e lideranças, com histórias reais de quem negociou e executou em escala global.</p>
-          <ul class="card-list">
-            <li>Planejamento estratégico &amp; gestão integrada de resultados</li>
-            <li>Negociação global de alto impacto &amp; desenvolvimento de negócios</li>
-            <li>Liderança de equipes multiculturais &amp; times de alta performance</li>
-            <li>Marketing, Logística &amp; Procurement como base de resultados</li>
-          </ul>
-          <p class="card-aud"><span>Para:</span> convenções, eventos de liderança e times comerciais.</p>
-          <p class="card-price">
-            <span class="card-price-label">Agenda especial</span>
-            <span class="card-price-row"><span class="card-price-old">R$ 6.999</span><span class="card-price-value">R$ 4.999</span></span>
-            <span class="card-price-unit">por palestra (1h)</span>
-          </p>
-          <a href="#contato" class="card-link">Levar uma palestra &rarr;</a>
-        </article>
-
-        <!-- Treinamentos -->
-        <article class="card card--featured">
-          <div class="card-flag">Mais procurado</div>
-          <div class="card-icon" aria-hidden="true">🧭</div>
-          <h3>Treinamentos &amp; Workshops</h3>
-          <p>Programas in-company para desenvolver competências de estratégia e negociação, com frameworks aplicáveis ao dia a dia da sua equipe.</p>
-          <ul class="card-list">
-            <li>Planejamento estratégico na prática (OKRs &amp; KPIs)</li>
-            <li>Negociação avançada &amp; gestão de fornecedores (SRM)</li>
-            <li>Ferramentas de Inteligência Artificial &amp; aplicação real</li>
-            <li>Desenvolvimento de negócios &amp; marketing B2B</li>
-          </ul>
-          <p class="card-aud"><span>Para:</span> equipes de estratégia, compras, comercial e supply.</p>
-          <p class="card-price">
-            <span class="card-price-label">Condição de lançamento</span>
-            <span class="card-price-row"><span class="card-price-old">R$ 5.999</span><span class="card-price-value">R$ 3.999</span></span>
-            <span class="card-price-unit">por sessão · mínimo de 3 sessões</span>
-          </p>
-          <a href="#contato" class="card-link">Montar um treinamento &rarr;</a>
-        </article>
-
-        <!-- Consultoria — REESCRITA: plano + sistema de gestão (BRIO: I + O) -->
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">📈</div>
-          <h3>Consultoria em Planejamento Estratégico</h3>
-          <p>O plano estratégico e — principalmente — o sistema que faz esse plano acontecer: indicadores, painel e a rotina que corrige a rota antes do fechamento.</p>
-          <ul class="card-list">
-            <li>Diagnóstico estratégico e desenho do plano</li>
-            <li>Árvore de indicadores: o que medir, com meta e dono por área</li>
-            <li>Painel de gestão com dado real, sem esperar o fechamento</li>
-            <li>Rituais de execução — cadência, decisão e correção de rota</li>
-          </ul>
-          <p class="card-aud"><span>Para:</span> conselhos, C-level e empresas em transformação.</p>
-          <p class="card-price"><span class="card-price-value card-price-value--consult">Sob consulta</span><span class="card-price-unit">projeto sob medida · a partir do diagnóstico</span></p>
-          <a href="#contato" class="card-link">Iniciar um projeto &rarr;</a>
-        </article>
-
-        <!-- Advisor — REESCRITA: quem roda a cadência junto -->
-        <article class="card">
-          <div class="card-icon" aria-hidden="true">🤝</div>
-          <h3>Advisor &amp; Operating Partner</h3>
-          <p>Depois de instalado, o sistema precisa de alguém que o faça rodar. Conduzo a cadência de gestão junto com a liderança — e ocupo a cadeira de visão externa nas decisões de crescimento.</p>
-          <ul class="card-list">
-            <li>Condução da cadência de gestão (mensal e trimestral)</li>
-            <li>Assento consultivo em conselho (advisory board)</li>
-            <li>Mentoria e sparring estratégico de C-level e founders</li>
-            <li>Apoio em crescimento, M&amp;A e expansão internacional</li>
-          </ul>
-          <p class="card-aud"><span>Para:</span> conselhos, founders e empresas em expansão.</p>
-          <p class="card-price"><span class="card-price-value card-price-value--consult">Sob consulta</span><span class="card-price-unit">retainer mensal ou por mandato</span></p>
-          <a href="#contato" class="card-link">Conversar sobre advisory &rarr;</a>
-        </article>
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       FAIXA — as duas páginas que saíram da home
+       FAIXA — as outras frentes, em páginas próprias
        ========================================================= -->
-  <section class="section section--slim" aria-label="Mais conteúdo">
+  <section class="section section--slim" aria-label="Outras frentes">
     <div class="container">
-      <div class="explore">
+      <div class="explore explore--three">
+        <a class="explore-tile" href="gestao.html">
+          <span class="explore-eyebrow">Para empresas brasileiras</span>
+          <h3>O sistema que transforma o plano em rotina.</h3>
+          <p>
+            Diagnóstico de Gestão, método BRIO, consultoria, palestras e treinamentos —
+            para a empresa que já existe e precisa enxergar o resultado a tempo de corrigir.
+          </p>
+          <span class="explore-seta">Ver gestão de desempenho &rarr;</span>
+        </a>
         <a class="explore-tile" href="ia.html">
           <span class="explore-eyebrow">Inteligência Artificial</span>
           <h3>IA aplicada ao resultado — não à demonstração.</h3>
           <p>
-            A maioria das empresas já testou IA. Poucas transformaram isso em decisão melhor,
-            custo menor ou receita maior. Capacitação de times, IA na estratégia e sessões
-            fechadas para C-level e conselho.
+            Capacitação de times, IA na estratégia e sessões fechadas para C-level e conselho.
           </p>
           <span class="explore-seta">Ver como trabalho IA &rarr;</span>
         </a>
@@ -1942,8 +1904,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
           <span class="explore-eyebrow">Artigos &amp; materiais</span>
           <h3>Conteúdo prático, do jeito que se usa na segunda-feira.</h3>
           <p>
-            Frameworks e checklists que uso em treinamentos e projetos — negociação, cultura,
-            IA na decisão executiva. Abertos, sem cadastro.
+            Frameworks e checklists usados em treinamentos e projetos. Abertos, sem cadastro.
           </p>
           <span class="explore-seta">Ler os artigos &rarr;</span>
         </a>
@@ -1956,7 +1917,11 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
     <div class="container">
       <div class="section-head">
         <p class="section-eyebrow">Resultados</p>
-        <h2>Números que sustentam o método.</h2>
+        <h2>O número que sustenta o modelo.</h2>
+        <p class="section-sub">
+          Uma operação brasileira construída do zero para um grupo estrangeiro do setor de
+          alimentos, dirigida por cinco anos.
+        </p>
       </div>
       <div class="result-banner">
         <span class="result-banner-from">R$ 750 mil investidos</span>
@@ -1977,9 +1942,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
           <span>Ano 1</span><span>Ano 2</span><span>Ano 3</span><span>Ano 4</span><span>Ano 5</span>
         </div>
       </figure>
-
-      <!-- A grade de 9 estatísticas saiu daqui: vira material de apresentação comercial.
-           Os três números de topo (+15 anos, R$ 2,5 bi, +25 países) seguem no hero. -->
     </div>
   </section>
 
@@ -1998,7 +1960,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
           <figcaption>Palestra sobre estratégia e go-to-market B2B</figcaption>
         </figure>
         <figure class="gallery-item gallery-item--media">
-          <img src="assets/midia-globo.jpg" alt="Lucas Müller em entrevista na TV Globo como diretor executivo da BCFoods Brasil" loading="lazy" />
+          <img src="assets/midia-globo.jpg" alt="Lucas Müller em entrevista na TV Globo como diretor executivo" loading="lazy" />
           <figcaption><span class="media-tag">Na mídia</span> Entrevista à TV Globo como Diretor Executivo</figcaption>
         </figure>
         <figure class="gallery-item">
@@ -2043,9 +2005,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
     </figure>
     <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Próxima">&#8250;</button>
   </div>
-
-  <!-- A seção de Artigos saiu daqui: virou aba no menu (/artigos/)
-       e um dos dois quadros da faixa depois dos Serviços. -->
 
   <!-- ===================== FORMAÇÃO ===================== -->
   <section id="formacao" class="section section--alt">
@@ -2107,8 +2066,8 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
     <div class="container contact-grid">
       <div class="contact-info">
         <p class="section-eyebrow">Contato</p>
-        <h2>Vamos planejar o próximo passo da sua empresa?</h2>
-        <p class="section-sub">Conte sobre o seu desafio. Respondo pessoalmente para entender o contexto e propor o melhor formato — palestra, treinamento ou consultoria.</p>
+        <h2>Vamos falar sobre a sua operação?</h2>
+        <p class="section-sub">Conte o contexto. Respondo pessoalmente para entender o cenário e propor o formato certo — entrada no Brasil, gestão, ou um dos outros formatos.</p>
         <ul class="contact-links">
           <li>
             <span class="contact-icon" aria-hidden="true">✉️</span>
@@ -2144,19 +2103,21 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
         </div>
         <div class="field">
           <label for="interesse">Tenho interesse em</label>
-          <!-- NOVO: o diagnóstico entra como primeira opção -->
+          <!-- A entrada no Brasil é a primeira opção: é a frente principal. -->
           <select id="interesse" name="interesse">
+            <option value="Entrada no Brasil">Entrada no Brasil (Build-Operate-Transfer)</option>
+            <option value="Market Review">Market Review — estudo de entrada</option>
             <option value="Diagnóstico de Gestão">Diagnóstico de Gestão</option>
+            <option value="Consultoria">Consultoria em Planejamento Estratégico</option>
             <option value="Palestra">Palestra / Keynote</option>
             <option value="Treinamento">Treinamento / Workshop</option>
-            <option value="Consultoria">Consultoria em Planejamento Estratégico</option>
             <option value="Advisor &amp; Operating Partner">Advisor &amp; Operating Partner</option>
             <option value="Outro">Outro</option>
           </select>
         </div>
         <div class="field field--full">
           <label for="mensagem">Mensagem</label>
-          <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte um pouco sobre o evento ou desafio..." required></textarea>
+          <textarea id="mensagem" name="mensagem" rows="4" placeholder="Conte um pouco sobre a operação ou o desafio..." required></textarea>
         </div>
         <input type="hidden" name="_subject" id="form-subject" value="Contato pelo site — Muller Capital" />
         <div class="field-hp" aria-hidden="true">
@@ -2188,6 +2149,40 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.
 // Ano atual no rodapé (o elemento não existe em todas as páginas)
 const anoEl = document.getElementById("year");
 if (anoEl) anoEl.textContent = new Date().getFullYear();
+
+// Textos da interface. O site é português por padrão; as páginas de /en/
+// declaram lang="en" no <html> e recebem a versão em inglês sozinhas.
+// Se criar uma página nova em inglês, o único requisito é o lang="en".
+const IS_EN = document.documentElement.lang.toLowerCase().startsWith("en");
+const T = IS_EN
+  ? {
+      sent: "Message sent. I will get back to you personally.",
+      opening: "Opening your email app...",
+      sending: "Sending...",
+      sendBtn: "Send message",
+      failed: "Could not send. Please try again, or write to lmuller@mullercapital.net.",
+      offline: "Connection error. Please write to lmuller@mullercapital.net.",
+      subject: "Website enquiry — Muller Capital",
+      subjectPrefix: "Website enquiry",
+      fName: "Name",
+      fCompany: "Company",
+      fEmail: "Email",
+      fInterest: "Interest",
+    }
+  : {
+      sent: "Mensagem enviada com sucesso! Retornarei em breve.",
+      opening: "Abrindo seu aplicativo de e-mail...",
+      sending: "Enviando...",
+      sendBtn: "Enviar mensagem",
+      failed: "Não foi possível enviar. Tente novamente ou escreva para lmuller@mullercapital.net.",
+      offline: "Erro de conexão. Escreva para lmuller@mullercapital.net.",
+      subject: "Contato pelo site — Muller Capital",
+      subjectPrefix: "Contato pelo site",
+      fName: "Nome",
+      fCompany: "Empresa",
+      fEmail: "E-mail",
+      fInterest: "Interesse",
+    };
 
 // Menu mobile
 const toggle = document.querySelector(".nav-toggle");
@@ -2224,7 +2219,7 @@ if (form) {
     if (form.querySelector('[name="_gotcha"]')?.value) {
       e.preventDefault();
       form.reset();
-      setStatus("Mensagem enviada com sucesso! Retornarei em breve.", "ok");
+      setStatus(T.sent, "ok");
       return;
     }
 
@@ -2233,18 +2228,18 @@ if (form) {
       e.preventDefault();
       const dados = new FormData(form);
       const corpo = [
-        `Nome: ${dados.get("nome") || ""}`,
-        `Empresa: ${dados.get("empresa") || ""}`,
-        `E-mail: ${dados.get("email") || ""}`,
-        `Interesse: ${dados.get("interesse") || ""}`,
+        `${T.fName}: ${dados.get("nome") || ""}`,
+        `${T.fCompany}: ${dados.get("empresa") || ""}`,
+        `${T.fEmail}: ${dados.get("email") || ""}`,
+        `${T.fInterest}: ${dados.get("interesse") || ""}`,
         "",
         `${dados.get("mensagem") || ""}`,
       ].join("\n");
-      const assunto = `Contato pelo site — ${dados.get("interesse") || "Solicitação"}`;
+      const assunto = `${T.subjectPrefix} — ${dados.get("interesse") || T.subject}`;
       const destino = action.slice("mailto:".length);
       window.location.href =
         `${destino ? "mailto:" + destino : "mailto:lmuller@mullercapital.net"}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
-      setStatus("Abrindo seu aplicativo de e-mail...", "ok");
+      setStatus(T.opening, "ok");
       return;
     }
 
@@ -2256,12 +2251,12 @@ if (form) {
     if (assuntoCampo) {
       const interesse = form.querySelector('[name="interesse"]')?.value;
       assuntoCampo.value = interesse
-        ? `Contato pelo site — ${interesse}`
-        : "Contato pelo site — Muller Capital";
+        ? `${T.subjectPrefix} — ${interesse}`
+        : T.subject;
     }
 
-    setStatus("Enviando...", "");
-    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "Enviando..."; }
+    setStatus(T.sending, "");
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = T.sending; }
     try {
       const resp = await fetch(action, {
         method: "POST",
@@ -2270,7 +2265,7 @@ if (form) {
       });
       if (resp.ok) {
         form.reset();
-        setStatus("Mensagem enviada com sucesso! Retornarei em breve.", "ok");
+        setStatus(T.sent, "ok");
       } else {
         // O Formspree devolve o motivo em JSON quando algo está errado
         let motivo = "";
@@ -2278,15 +2273,12 @@ if (form) {
           const j = await resp.json();
           motivo = j?.errors?.map((x) => x.message).join(" ") || "";
         } catch (_) { /* resposta sem JSON */ }
-        setStatus(
-          motivo || "Não foi possível enviar. Tente novamente ou escreva para lmuller@mullercapital.net.",
-          "err"
-        );
+        setStatus(motivo || T.failed, "err");
       }
     } catch (err) {
-      setStatus("Erro de conexão. Escreva para lmuller@mullercapital.net.", "err");
+      setStatus(T.offline, "err");
     } finally {
-      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "Enviar mensagem"; }
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = T.sendBtn; }
     }
   });
 }
@@ -2297,9 +2289,12 @@ function setStatus(msg, type) {
   status.className = "form-status" + (type ? " " + type : "");
 }
 
-/* ===================== Anima o gráfico de crescimento ===================== */
-const growthChart = document.querySelector(".growth-chart");
-if (growthChart) {
+/* ===================== Anima os gráficos ao entrar na tela =====================
+   Vale para o gráfico de crescimento (.growth-chart) e para a curva de
+   honorários da página de Operação no Brasil (.curve). As barras nascem com
+   altura zero e crescem até o --h definido no HTML. */
+const charts = document.querySelectorAll(".growth-chart, .curve");
+if (charts.length) {
   if ("IntersectionObserver" in window) {
     const obs = new IntersectionObserver(
       (entries) => {
@@ -2312,9 +2307,9 @@ if (growthChart) {
       },
       { threshold: 0.35 }
     );
-    obs.observe(growthChart);
+    charts.forEach((c) => obs.observe(c));
   } else {
-    growthChart.classList.add("in-view"); // fallback: mostra direto
+    charts.forEach((c) => c.classList.add("in-view")); // fallback: mostra direto
   }
 }
 
